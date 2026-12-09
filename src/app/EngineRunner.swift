@@ -92,11 +92,38 @@ enum EngineRunner {
             try? manager.removeItem(at: output)
         }
 
+        // Word 兼容预处理：位置制表符、缺失中文字体、网格行距。
+        // 失败时静默回退，绝不影响正常转换。
+        var engineInput = input
+        var preparedInput: URL?
+        var preparedOK = false
+        if DocxCompat.isEnabled, input.pathExtension.lowercased() == "docx" {
+            let scratch = FileManager.default.temporaryDirectory
+                .appendingPathComponent("PDFQuickCompat", isDirectory: true)
+            try? manager.createDirectory(at: scratch, withIntermediateDirectories: true)
+            let prepared = scratch.appendingPathComponent(input.lastPathComponent)
+            if let report = try? DocxCompat.prepare(input: input, output: prepared, scratch: scratch) {
+                let attrs = try? manager.attributesOfItem(atPath: prepared.path)
+                if ((attrs?[.size] as? NSNumber)?.intValue ?? 0) > 0 {
+                    engineInput = prepared
+                    preparedInput = prepared
+                    preparedOK = true
+                    Runner.log("\(report.summary) \(input.lastPathComponent)")
+                }
+            }
+            if !preparedOK {
+                Runner.log("compat skipped \(input.lastPathComponent)")
+            }
+        }
+        defer {
+            if let preparedInput { try? manager.removeItem(at: preparedInput) }
+        }
+
         let process = Process()
         process.executableURL = engine.executable
         process.arguments = [
             "--program-directory", engine.program.path,
-            "--input-path", input.path,
+            "--input-path", engineInput.path,
             "--output-path", output.path,
             "--profile-directory", profile.path,
             "--max-output-bytes", String(maxOutputBytes),

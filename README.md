@@ -75,6 +75,23 @@ PDF 就出现在原文件旁边，Word 根本没被打开过。
 
 ---
 
+## Word 兼容处理
+
+Word / WPS 的一些排版元素，转换引擎（LibreOffice）默认处理得和 Office 不一样。
+v1.1 起在转换前会先做一层兼容处理，默认开启，可在右下角齿轮里关闭：
+
+- **页眉右侧的公司名**：Word 用「位置制表符」把文字推到右边距，引擎会忽略，
+  导致蓝色公司名停在页面中间。现在会换成真正的右对齐制表位。
+- **仿宋 / 宋体缺失导致的行距**：macOS 没装这些字体时，引擎会回退到无衬线字体，
+  行高被放大、整篇多出一页，页眉页脚跟着错位。现在会映射到系统自带的
+  宋体/黑体，并按 Word 的文档网格规则折算行距。
+- 只处理「缺字体、有文档网格、纯文字段落」这类明确会出问题的内容，
+  表格、图片、文本框保持原样。
+
+如果某份文档反而因此变差，关掉这个开关再转一次即可（设置会记住）。
+
+---
+
 ## 你的文件不会离开这台 Mac
 
 - **全程离线。** 没有账号、没有上传、没有「云端转换」。
@@ -102,8 +119,8 @@ PDF 就出现在原文件旁边，Word 根本没被打开过。
 
 | 你的 Mac | 下载 |
 | --- | --- |
-| Apple Silicon（M1 / M2 / M3 / M4） | **[秒转 PDF（Apple Silicon）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.0.0-macos-arm64.zip)** |
-| Intel 芯片 | **[秒转 PDF（Intel）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.0.0-macos-x64.zip)** |
+| Apple Silicon（M1 / M2 / M3 / M4） | **[秒转 PDF（Apple Silicon）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.1.0-macos-arm64.zip)** |
+| Intel 芯片 | **[秒转 PDF（Intel）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.1.0-macos-x64.zip)** |
 
 不确定的话：左上角  →「关于本机」，看「芯片」那一行。
 

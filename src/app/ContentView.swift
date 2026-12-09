@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct ContentView: View {
     @EnvironmentObject private var center: ConversionCenter
     @State private var isTargeted = false
+    @AppStorage("DocxCompatibility") private var docxCompatibility = true
 
     var body: some View {
         VStack(spacing: 0) {
@@ -124,6 +125,8 @@ struct ContentView: View {
             }
             Menu {
                 Toggle("覆盖同名 PDF", isOn: $center.overwriteExisting)
+                Toggle("增强 Word 兼容（页眉制表位 / 行距）", isOn: $docxCompatibility)
+                    .help("修复位置制表符与缺失中文字体导致的行距、页眉错位")
                 Divider()
                 Button("打开转换日志") { center.openLog() }
             } label: {
