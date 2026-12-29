@@ -55,6 +55,15 @@ PDF 就出现在原文件旁边，Word 根本没被打开过。
 
 批量也没问题：一次丢进去几十个文件，它会排队转，窗口里逐条显示进度。
 
+### 后台静默转换（v1.2）
+
+被 `open -a "秒转 PDF" 文件`、Finder 快速操作、拖到 Dock 图标，或 WorkBuddy / Codex
+等自动化工具调用时，应用以「禁止激活」状态启动：**不弹窗口、不占 Dock、不抢焦点**，
+转完自动退出。agent 可以反复调用它来检查文档排版，不会打断你正在做的事。
+
+只有你主动双击或点击应用图标打开它时，才会显示窗口；
+想看进度、手动选文件或改设置，从应用程序里打开「秒转 PDF」即可。
+
 ---
 
 ## 为什么这么快
@@ -119,8 +128,8 @@ v1.1 起在转换前会先做一层兼容处理，默认开启，可在右下角
 
 | 你的 Mac | 下载 |
 | --- | --- |
-| Apple Silicon（M1 / M2 / M3 / M4） | **[秒转 PDF（Apple Silicon）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.1.0-macos-arm64.zip)** |
-| Intel 芯片 | **[秒转 PDF（Intel）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.1.0-macos-x64.zip)** |
+| Apple Silicon（M1 / M2 / M3 / M4） | **[秒转 PDF（Apple Silicon）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.2.0-macos-arm64.zip)** |
+| Intel 芯片 | **[秒转 PDF（Intel）](https://github.com/qijicode1108/pdf-maker/releases/latest/download/pdf-maker-1.2.0-macos-x64.zip)** |
 
 不确定的话：左上角  →「关于本机」，看「芯片」那一行。
 
